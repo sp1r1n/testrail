@@ -8,8 +8,8 @@ import java.io.IOException;
  * Created by lolik on 03.02.17.
  */
 public class TestrailAuthInterceptor implements Interceptor {
-    private static final String USER_NAME = "pdf_autotestchannels@support.pdffiller.com";
-    private static final String PASSWORD = "QWE1rty2";
+    private static final String USER_NAME = "username";
+    private static final String PASSWORD = "password";
 
     @Override
     public Response intercept(Chain chain) throws IOException {
