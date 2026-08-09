@@ -1,0 +1,22 @@
+version: 2
+updates:
+  - package-ecosystem: maven
+    directory: /
+    schedule:
+      interval: monthly
+    open-pull-requests-limit: 5
+    groups:
+      # OkHttp, Retrofit and their converters move together; separate PRs for each
+      # would only ever be merged as a set.
+      http-stack:
+        patterns:
+          - 'com.squareup.*'
+      test-tooling:
+        patterns:
+          - 'org.testng:*'
+          - 'org.assertj:*'
+
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
