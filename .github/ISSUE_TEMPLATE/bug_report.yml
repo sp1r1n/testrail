@@ -1,0 +1,41 @@
+name: Bug report
+description: Something does not work as documented
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Please redact your API key from any log you paste. The library redacts the
+        `Authorization` header itself, but URLs and stack traces can still carry secrets.
+
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened
+      description: What you expected, and what you got instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: reproduce
+    attributes:
+      label: How to reproduce
+      description: The smallest test and configuration that shows the problem.
+      render: java
+    validations:
+      required: true
+
+  - type: input
+    id: versions
+    attributes:
+      label: Versions
+      placeholder: 'library 1.0.0, TestNG 7.10.2, Java 17, TestRail 8.0 Cloud'
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs
+      description: Output with `-Dtestrail.logLevel=HEADERS` is usually enough.
+      render: shell
